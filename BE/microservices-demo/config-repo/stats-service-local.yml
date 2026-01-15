@@ -1,0 +1,21 @@
+server:
+  port: ${STATS_SERVICE_PORT}
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
+spring:
+  datasource:
+    url: ${STATS_SERVICE_DATABASE_URL}
+    username: ${STATS_SERVICE_USERNAME}
+    password: ${STATS_SERVICE_PASSWORD}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO}
+    show-sql: ${SPRING_JPA_SHOW_SQL}

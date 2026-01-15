@@ -1,0 +1,193 @@
+services:
+  postgres-product:
+    image: postgres:15
+    container_name: postgres-product
+    restart: always
+    env_file:
+      - product_db.env
+    ports:
+      - "5433:5432"
+    volumes:
+      - product-db-data:/var/lib/postgresql/data
+
+  postgres-order:
+    image: postgres:15
+    container_name: postgres-order
+    restart: always
+    env_file:
+      - order_db.env
+    ports:
+      - "5434:5432"
+    volumes:
+      - order-db-data:/var/lib/postgresql/data
+    
+  postgres-user:
+    image: postgres:15
+    container_name: postgres-user
+    restart: always
+    env_file:
+      - user_db.env
+    ports:
+      - "5435:5432"
+    volumes:
+      - user-db-data:/var/lib/postgresql/data
+
+  postgres-identity:
+    image: postgres:15
+    container_name: postgres-identity
+    restart: always
+    env_file:
+      - identity_db.env
+    ports:
+      - "5436:5432"
+    volumes:
+      - identity-db-data:/var/lib/postgresql/data
+
+
+  postgres-payment:
+    image: postgres:15
+    container_name: postgres-payment
+    restart: always
+    env_file:
+      - payment_db.env
+    ports:
+      - "5438:5432"
+    volumes:
+      - payment-db-data:/var/lib/postgresql/data
+
+  postgres-stats:
+    image: postgres:15
+    container_name: postgres-stats
+    restart: always
+    env_file:
+      - stats_db.env
+    ports:
+      - "5437:5432"
+    volumes:
+      - stats-db-data:/var/lib/postgresql/data
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.4.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.0
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "29092:29092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_DEFAULT_REPLICATION_FACTOR: 1
+      KAFKA_DELETE_TOPIC_ENABLE: "true"
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+      - kafka_logs:/tmp/kafka_mounts/logs
+
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: kafka-ui
+    ports:
+      - "8080:8080"
+    environment:
+      - KAFKA_CLUSTERS_0_NAME=local
+      - KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS=kafka:9092,localhost:29092
+
+  redis:
+    image: redis:7.2
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  config-server:
+    build: ./config-server
+    image: khoinguyen2502/config-server:latest
+    ports: ["8888:8888"]
+    volumes:
+      - ./config-repo:/config-repo:ro
+    
+  eureka-server:
+    build: ./eureka-server
+    image: khoinguyen2502/eureka-server:latest
+    ports: ["8761:8761"]
+    env_file:
+      - .env
+    depends_on:
+      - config-server
+  
+  api-gateway:
+    build: ./gateway
+    image: khoinguyen2502/gateway:latest
+    ports: ["8085:8085"]
+    env_file:
+      - .env
+    depends_on:
+      - eureka-server
+      - config-server
+
+  user-service:
+    build: ./user-service
+    image: khoinguyen2502/user-service:latest
+    ports: ["8083:8083"]
+    env_file:
+      - .env
+    environment:
+      - SPRING_PROFILES_ACTIVE=local
+    depends_on:
+      - eureka-server
+      - config-server
+  product-service:
+    build: ./product-service
+    image: khoinguyen2502/product-service:latest
+    ports: ["8082:8082"]
+    env_file:
+      - .env
+    depends_on:
+      - eureka-server
+      - config-server
+
+  order-service:
+    build: ./order-service
+    image: khoinguyen2502/order-service:latest
+    ports: ["8081:8081"]
+    env_file:
+      - .env
+    depends_on:
+      - eureka-server
+      - config-server
+
+  identity-service:
+    build: ./identity-service
+    image: khoinguyen2502/identity-service:latest
+    env_file:
+      - .env
+    depends_on:
+      - eureka-server
+      - config-server
+
+volumes:
+  product-db-data:
+  order-db-data:
+  user-db-data:
+  identity-db-data:
+  payment-db-data:
+  stats-db-data:
+  kafka_data:
+  kafka_logs:
+  redis_data:

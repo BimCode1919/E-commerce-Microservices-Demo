@@ -1,0 +1,204 @@
+.header {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #fff;
+  padding: 1rem 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #333;
+}
+
+.logo {
+  height: 100px; 
+  width: auto; 
+}
+
+.header__nav ul {
+  font-family: Arial, Helvetica, sans-serif;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header__nav a {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: large;
+  text-decoration: none;
+  color: #555;
+  font-weight: 1000;
+  position: relative; 
+}
+
+.header__nav a:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 3px;
+  background-color: #034FBF;
+  transition: width 0.3s ease-out;
+}
+
+.header__nav a:hover {
+  color: #034FBF;
+}
+
+.header__nav a:hover:after {
+  width: 100%;
+}
+
+.header__actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.cart-icon {
+  display: flex; 
+  align-items: center;
+  text-decoration: none;
+  color: #034FBF; 
+  transition: transform 0.2s ease-in-out;
+}
+
+.cart-icon:hover {
+  transform: scale(1.1); 
+  color: #034FBF;
+}
+
+.login-button {
+  background-color: #fefefe;
+  color: rgb(0, 0, 0);
+  padding: 0.6rem 1.2rem;
+  border: #060000;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.login-button:hover {
+  background-color: #97999b; 
+  transform: translateY(-2px); 
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); 
+}
+
+.login-button:active {
+  transform: translateY(0); 
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Container của dropdown */
+.profile-dropdown-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: 15px; /* Tạo khoảng cách với giỏ hàng */
+}
+
+/* Nút icon chính */
+.profile-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Menu sổ xuống */
+.dropdown-menu {
+    position: absolute;
+    top: 100%; /* Đặt menu bên dưới nút */
+    right: 0;
+    margin-top: 10px; /* Khoảng cách với icon */
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 1000; /* Đảm bảo menu nằm trên các thành phần khác */
+    min-width: 150px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 10px 15px;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #f4f4f4;
+}
+
+.menu-icon {
+    margin-right: 8px;
+}
+
+.menu-item.logout {
+    color: #d9534f; /* Màu đỏ cho nút Logout */
+}
+
+.menu-item.logout:hover {
+    background-color: #fcebeb;
+}
+
+/* 📂 src/components/common/Header.css */
+
+.cart-icon {
+    position: relative;
+    padding: 0 10px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: 0px;
+    background-color: #d9534f; /* Màu đỏ */
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 10px;
+    line-height: 1;
+    min-width: 18px;
+    text-align: center;
+}
+
+.cart-count {
+  position: absolute;
+  top: -5px;
+  right: -10px;
+  background-color: #034FBF;
+  color: white;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+.cart-icon {
+  position: relative;
+  display: inline-block;
+}

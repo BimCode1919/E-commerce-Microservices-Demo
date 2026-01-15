@@ -1,0 +1,94 @@
+/* --- Product Form Modal Styles (ProductFormModal.jsx) --- */
+/* Đảm bảo CSS này được tải cùng với component ProductFormModal */
+
+.product-form-modal {
+    /* Đảm bảo nội dung form không bị tràn ra khỏi modal */
+    padding: 20px;
+}
+
+.product-form-modal h2 {
+    color: #343a40; /* Màu chữ tiêu đề */
+    margin-bottom: 20px;
+    font-size: 24px;
+    font-weight: 600;
+    border-bottom: 1px solid #e9ecef; /* Đường kẻ phân cách */
+    padding-bottom: 10px;
+}
+
+.product-form-modal label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #495057; /* Màu chữ label */
+    font-size: 14px;
+}
+
+/* Kiểu dáng chung cho Input và Textarea */
+.product-form-modal input[type="text"],
+.product-form-modal input[type="number"],
+.product-form-modal input[type="url"],
+.product-form-modal textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    box-sizing: border-box; /* Quan trọng để padding không làm tăng chiều rộng */
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-size: 14px;
+}
+
+/* Hiệu ứng focus */
+.product-form-modal input:focus,
+.product-form-modal textarea:focus {
+    border-color: #007bff; /* Màu xanh primary */
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25); /* Hiệu ứng đổ bóng */
+}
+
+.product-form-modal textarea {
+    resize: vertical; /* Chỉ cho phép kéo dãn theo chiều dọc */
+    min-height: 100px;
+}
+
+/* Khu vực nút hành động */
+.form-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end; /* Đẩy các nút sang phải */
+    gap: 10px;
+}
+
+/* Nút Submit */
+.form-actions button[type="submit"] {
+    background-color: #007bff; /* Màu xanh chính */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.form-actions button[type="submit"]:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+.form-actions button[type="submit"]:disabled {
+    background-color: #adb5bd; /* Màu xám khi disabled */
+    cursor: not-allowed;
+}
+
+/* Nút Hủy */
+.form-actions .btn-cancel {
+    background-color: #6c757d; /* Màu xám secondary */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+.form-actions .btn-cancel:hover {
+    background-color: #5a6268;
+}

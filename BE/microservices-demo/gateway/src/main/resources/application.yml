@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: gateway
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE}
+  config:
+    import: ${IMPORT_CONFIG_SERVER:configserver:http://localhost:8888}
+
+secret:
+  key: ${SECRET_KEY}

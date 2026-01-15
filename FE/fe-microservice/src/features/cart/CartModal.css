@@ -1,0 +1,47 @@
+.cart-modal__actions {
+  margin-top: 5px;
+  display: flex;
+  gap: 8px;
+}
+
+.cart-modal__clear-btn {
+  margin-top: 15px;
+  background-color: red;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-modal__clear-btn:hover {
+  background-color: darkred;
+}
+
+.cart-modal__actions button {
+  padding: 4px 8px;
+  border: none;
+  background-color: #eee;
+  cursor: pointer;
+}
+
+.cart-modal__actions button:hover {
+  background-color: #ccc;
+}
+
+.cart-modal__footer {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-modal__checkout-btn {
+  background-color: green;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-modal__checkout-btn:hover {
+  background-color: darkgreen;
+}

@@ -1,0 +1,140 @@
+.auth-container {
+  font-family: Arial, sans-serif;
+}
+
+.auth-tabs {
+  display: flex;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid #eee;
+}
+
+.tab-btn {
+  flex-grow: 1;
+  padding: 1rem;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #888;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  color: #034FBF;
+  border-bottom: 2px solid #034FBF;
+}
+
+.auth-form-content {
+  padding: 1rem 0;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  transform: translateY(-2px);
+  border-color: #034FBF;
+  box-shadow: 0 8px 16px rgba(3, 79, 191, 0.2);
+  outline: none;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 1rem;
+  background-color: #034FBF;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.auth-button:hover {
+  background-color: #023a85;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.auth-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.auth-separator {
+  text-align: center;
+  margin: 1.5rem 0;
+  color: #888;
+}
+
+.social-button {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.social-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.social-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.social-button.gg {
+  background-color: #DB4437;
+  color: white;
+  border-color: #DB4437;
+}
+
+.social-button.fb {
+  background-color: #4267B2;
+  color: white;
+  border-color: #4267B2;
+}
+
+.auth-form-content {
+  padding: 1rem 0;
+  max-height: 70vh;  
+  overflow-y: auto;  
+  
+
+  scrollbar-width: none;     
+  -ms-overflow-style: none;  
+}
+
+.auth-form-content::-webkit-scrollbar {
+  display: none;  
+}

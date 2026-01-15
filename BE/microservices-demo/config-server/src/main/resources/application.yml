@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: config-server
+  config:
+    import: optional:dotenv:file:../microservices-demo/.env
+  cloud:
+    config:
+      server:
+        native:
+          searchLocations: file:../microservices-demo/config-repo
+
+  profiles:
+    active: native
+
+server:
+  port: 8888
+

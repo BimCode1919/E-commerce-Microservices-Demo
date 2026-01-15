@@ -1,0 +1,96 @@
+.product-showcase {
+display: flex;
+flex-direction: column;
+gap: 4rem;
+padding: 2rem 0;
+}
+
+.product-showcase__item {
+display: flex;
+align-items: center;
+gap: 3rem;
+padding: 2rem;
+background-color: #f8f9fa;
+border-radius: 12px;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+/* Thêm các thuộc tính transition để tạo hiệu ứng mượt mà */
+transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+border: 1px solid transparent; /* Border trong suốt ban đầu */
+
+}
+
+.product-showcase__item:hover {
+transform: translateY(-5px); /* Nổi lên 5px khi hover /
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); / Shadow đậm hơn khi hover /
+border-color: #034FBF; / Viền màu xanh dương khi hover */
+}
+
+.odd-row {
+flex-direction: row-reverse;
+}
+
+.product-showcase__image-container {
+flex: 0 0 auto; 
+width: 300px; 
+max-width: 30%; 
+aspect-ratio: 1 
+}
+
+.product-showcase__image {
+width: 100%;
+height: 100%;
+border-radius: 8px;
+object-fit: cover; /* Đảm bảo hình ảnh lấp đầy container mà không bị biến dạng */
+}
+
+.product-showcase__details {
+flex: 1; /* Cho phép phần chi tiết chiếm không gian còn lại */
+}
+
+.showcase-title {
+font-size: 2rem;
+font-weight: bold;
+color: #333;
+margin-bottom: 1rem;
+}
+
+.showcase-price {
+font-size: 1.5rem;
+color: #034FBF;
+font-weight: bold;
+margin-bottom: 1rem;
+}
+
+.showcase-description {
+color: #555;
+line-height: 1.6;
+margin-bottom: 2rem;
+/* Giới hạn số dòng cho mô tả /
+display: -webkit-box;
+-webkit-line-clamp: 3; / Giới hạn 3 dòng */
+-webkit-box-orient: vertical;
+overflow: hidden;
+text-overflow: ellipsis;
+}
+
+.showcase-category, .showcase-stock {
+color: #777;
+margin-bottom: 0.5rem;
+}
+
+.showcase-add-to-cart-btn {
+background-color: #034FBF;
+color: white;
+padding: 0.75rem 2rem;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+font-weight: 500;
+transition: background-color 0.3s ease;
+margin-top: 1rem;
+}
+
+.showcase-add-to-cart-btn:hover {
+background-color: #023e8a;
+}

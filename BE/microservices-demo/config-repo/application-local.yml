@@ -1,0 +1,10 @@
+logging:
+  level:
+    root: INFO
+
+eureka:
+  management:
+    endpoints:
+      web:
+        exposure:
+          include: health, info
